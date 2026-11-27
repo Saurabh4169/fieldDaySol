@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-purple: #8B4C8C;
+    --brand-blue: #1E5A9C;
+    --brand-navy: #14307A;
+    --brand-bg-light: #F7F5FA;
+    --brand-card-light: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Open Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--brand-bg-light);
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 76, 140, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 76, 140, 0.6);
+}
+
+.gradient-brand {
+  background: linear-gradient(135deg, #8B4C8C 0%, #1E5A9C 100%);
+}
+
+.gradient-brand-subtle {
+  background: linear-gradient(135deg, rgba(139, 76, 140, 0.08) 0%, rgba(30, 90, 156, 0.08) 100%);
+}
+
+.gradient-brand-reverse {
+  background: linear-gradient(135deg, #1E5A9C 0%, #8B4C8C 100%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-card-dark {
+  background: rgba(20, 48, 122, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #8B4C8C 0%, #1E5A9C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animations */
+@keyframes pulseSubtle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.95; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 3s ease-in-out infinite;
+}
