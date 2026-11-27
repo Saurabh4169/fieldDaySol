@@ -57,13 +57,9 @@ export function AppProvider({ children }) {
   const [darkMode, setDarkMode] = useState(false);
   const [deviceFrameMode, setDeviceFrameMode] = useState(false); // Mobile frame vs full width
   
-  // Onboarding
-  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState(() => {
-    return localStorage.getItem('fds_onboarded') === 'true';
-  });
-  const [showOnboarding, setShowOnboarding] = useState(() => {
-    return localStorage.getItem('fds_onboarded') !== 'true';
-  });
+  // Onboarding (Direct to Home Page - No blocking splash screen)
+  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState(true);
+  const [showOnboarding, setShowOnboarding] = useState(false);
 
   // Modals & Drawers
   const [isSearchOpen, setIsSearchOpen] = useState(false);

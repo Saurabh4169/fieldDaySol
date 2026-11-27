@@ -130,60 +130,60 @@ export default function AiChatbot() {
         </div>
       )}
 
-      {/* Chat Drawer / Window */}
+      {/* Full Page Chatbot Screen */}
       {isAiOpen && (
-        <div className="absolute inset-x-2 bottom-16 top-12 z-50 bg-white dark:bg-[#14307A] rounded-3xl shadow-2xl border border-purple-200 dark:border-slate-700 flex flex-col overflow-hidden animate-in slide-in-from-bottom-4 duration-200">
+        <div className="absolute inset-0 z-50 bg-[#F7F5FA] dark:bg-[#0f172a] flex flex-col overflow-hidden animate-in fade-in duration-200">
           
-          {/* Header */}
-          <div className="p-4 bg-gradient-to-r from-[#8B4C8C] to-[#1E5A9C] text-white flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30">
+          {/* Edge-to-Edge Full Page Header */}
+          <div className="px-4 py-3 bg-gradient-to-r from-[#8B4C8C] to-[#1E5A9C] text-white flex items-center justify-between shrink-0 shadow-sm">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 shrink-0">
                 <Bot className="w-5 h-5 text-white" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="font-heading font-bold text-sm leading-tight text-white">
+                  <h3 className="font-heading font-extrabold text-sm leading-tight text-white">
                     FieldDay AI Advisor
                   </h3>
-                  <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">
+                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-200 border border-emerald-400/40">
                     Online
                   </span>
                 </div>
-                <p className="text-[11px] text-purple-100">
-                  PMWC & Higher Ed Solutions Guide
+                <p className="text-[11px] text-purple-100/90 leading-none mt-0.5">
+                  PMW Consultancy & Higher Ed Solutions Guide
                 </p>
               </div>
             </div>
 
             <button
               onClick={() => setIsAiOpen(false)}
-              className="p-1.5 rounded-full hover:bg-white/20 text-white/80 hover:text-white transition-colors"
+              className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Close Chat"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4.5 h-4.5" />
             </button>
           </div>
 
-          {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/50 dark:bg-slate-900/50">
+          {/* Full Page Messages Area */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#F7F5FA] dark:bg-[#0f172a] scrollbar-none">
             {messages.map((m) => (
               <div
                 key={m.id}
                 className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}
               >
-                <div className={`flex items-start gap-2 max-w-[85%] ${m.sender === 'user' ? 'flex-row-reverse' : ''}`}>
+                <div className={`flex items-start gap-2 max-w-[88%] ${m.sender === 'user' ? 'flex-row-reverse' : ''}`}>
                   <div className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold ${
                     m.sender === 'user' 
                       ? 'bg-purple-600 text-white' 
-                      : 'bg-gradient-to-br from-[#8B4C8C] to-[#1E5A9C] text-white shadow-sm'
+                      : 'bg-gradient-to-br from-[#8B4C8C] to-[#1E5A9C] text-white shadow-xs'
                   }`}>
                     {m.sender === 'user' ? <User className="w-4 h-4" /> : <Sparkles className="w-3.5 h-3.5" />}
                   </div>
 
-                  <div className={`p-3 rounded-2xl text-xs leading-relaxed shadow-sm ${
+                  <div className={`p-3 rounded-2xl text-xs leading-relaxed shadow-xs ${
                     m.sender === 'user'
                       ? 'bg-purple-600 text-white rounded-tr-none'
-                      : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-100 dark:border-slate-700 rounded-tl-none'
+                      : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-purple-100/70 dark:border-slate-700 rounded-tl-none'
                   }`}>
                     {m.text}
                   </div>
@@ -193,7 +193,7 @@ export default function AiChatbot() {
                 {m.action && (
                   <button
                     onClick={() => handleActionClick(m.action)}
-                    className="mt-2 ml-9 px-3 py-1.5 rounded-xl gradient-brand text-white text-[11px] font-semibold flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-95 transition-all"
+                    className="mt-2 ml-9 px-3.5 py-1.5 rounded-xl gradient-brand text-white text-[11px] font-bold flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
                   >
                     <span>{m.action.label}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -207,7 +207,7 @@ export default function AiChatbot() {
                       <button
                         key={idx}
                         onClick={() => handleSend(opt)}
-                        className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-purple-50 hover:bg-purple-100 text-purple-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 transition-colors"
+                        className="px-3 py-1 rounded-full text-[11px] font-semibold bg-white hover:bg-purple-50 text-purple-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 shadow-2xs transition-colors cursor-pointer"
                       >
                         {opt}
                       </button>
@@ -232,25 +232,25 @@ export default function AiChatbot() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Bar */}
+          {/* Full Page Bottom Input Dock */}
           <form 
             onSubmit={(e) => {
               e.preventDefault();
               handleSend();
             }}
-            className="p-3 bg-white dark:bg-[#14307A] border-t border-purple-100 dark:border-slate-700 flex items-center gap-2"
+            className="p-3 pb-3.5 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md border-t border-purple-100 dark:border-slate-800 flex items-center gap-2 shrink-0"
           >
             <input
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Ask about PM services, colleges, WSC..."
-              className="flex-1 px-3.5 py-2 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="flex-1 px-4 py-2.5 text-xs rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
             />
             <button
               type="submit"
               disabled={!inputValue.trim()}
-              className="p-2 rounded-xl gradient-brand text-white disabled:opacity-40 hover:scale-105 active:scale-95 transition-all shadow-md"
+              className="w-9 h-9 rounded-full gradient-brand text-white disabled:opacity-40 hover:scale-105 active:scale-95 transition-all shadow-md flex items-center justify-center shrink-0 cursor-pointer"
               aria-label="Send Message"
             >
               <Send className="w-4 h-4" />

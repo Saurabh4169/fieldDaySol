@@ -8,18 +8,17 @@ export default function TeamBioModal() {
   if (!selectedTeamMember) return null;
 
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-md p-3 animate-in fade-in duration-200">
-      <div className="relative w-full h-full max-h-[96%] bg-white dark:bg-[#14307A] rounded-3xl shadow-2xl border border-purple-100 dark:border-slate-700 flex flex-col overflow-hidden">
-        
-        {/* Cover / Header */}
-        <div className="relative p-6 pb-5 bg-gradient-to-br from-[#8B4C8C] via-[#1E5A9C] to-[#14307A] text-white">
-          <button
-            onClick={() => setSelectedTeamMember(null)}
-            className="absolute top-4 right-4 p-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white transition-colors"
-            aria-label="Close"
-          >
-            <X className="w-5 h-5" />
-          </button>
+    <div className="absolute inset-0 z-50 flex flex-col bg-[#F7F5FA] dark:bg-[#0f172a] animate-in fade-in duration-200 overflow-hidden">
+      
+      {/* Cover / Header */}
+      <div className="relative p-5 pb-4 bg-gradient-to-br from-[#8B4C8C] via-[#1E5A9C] to-[#14307A] text-white shrink-0 shadow-sm">
+        <button
+          onClick={() => setSelectedTeamMember(null)}
+          className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Close"
+        >
+          <X className="w-4 h-4" />
+        </button>
 
           <div className="flex items-start gap-4">
             <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-white/40 shadow-lg bg-slate-800 shrink-0">
@@ -118,7 +117,6 @@ export default function TeamBioModal() {
           </button>
         </div>
 
-      </div>
     </div>
   );
 }

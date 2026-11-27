@@ -71,36 +71,35 @@ export default function HealthQuizModal() {
   const RiskIcon = riskTier.icon;
 
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-md p-3 animate-in fade-in duration-200">
-      <div className="relative w-full h-full max-h-[96%] bg-white dark:bg-[#14307A] rounded-3xl shadow-2xl border border-purple-100 dark:border-slate-700 flex flex-col overflow-hidden">
-
-        {/* Header */}
-        <div className="px-6 py-5 bg-gradient-to-r from-[#8B4C8C] to-[#1E5A9C] text-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30">
-              <Activity className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <h3 className="font-heading font-bold text-base leading-tight text-white">
-                Project Health Check
-              </h3>
-              <p className="text-xs text-purple-100">
-                2-minute diagnostic risk scoring
-              </p>
-            </div>
+    <div className="absolute inset-0 z-50 flex flex-col bg-[#F7F5FA] dark:bg-[#0f172a] animate-in fade-in duration-200 overflow-hidden">
+      
+      {/* Header */}
+      <div className="px-4 py-3 bg-gradient-to-r from-[#8B4C8C] to-[#1E5A9C] text-white flex items-center justify-between shrink-0 shadow-sm">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30">
+            <Activity className="w-4 h-4 text-white" />
           </div>
-
-          <button
-            onClick={() => setIsHealthQuizOpen(false)}
-            className="p-1.5 rounded-full hover:bg-white/20 text-white/80 hover:text-white transition-colors"
-            aria-label="Close"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div>
+            <h3 className="font-heading font-extrabold text-sm leading-tight text-white">
+              Project Health Check
+            </h3>
+            <p className="text-[10.5px] text-purple-100">
+              2-minute diagnostic risk scoring
+            </p>
+          </div>
         </div>
 
-        {/* Body */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <button
+          onClick={() => setIsHealthQuizOpen(false)}
+          className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Close"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Body */}
+      <div className="flex-1 overflow-y-auto p-4 scrollbar-none">
           {!isCompleted ? (
             <div className="space-y-6">
               {/* Progress bar */}
@@ -205,7 +204,6 @@ export default function HealthQuizModal() {
           )}
         </div>
 
-      </div>
     </div>
   );
 }

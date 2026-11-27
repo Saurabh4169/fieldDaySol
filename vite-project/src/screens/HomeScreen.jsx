@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { 
   SunMedium, 
@@ -20,7 +20,10 @@ import {
   Cpu, 
   CheckCircle2, 
   FolderKanban,
-  Users2
+  Users2,
+  Phone,
+  Clock,
+  Award
 } from 'lucide-react';
 import { 
   COMPANY_INFO, 
@@ -39,8 +42,63 @@ export default function HomeScreen() {
     setServicesTab, 
     setSelectedService, 
     savedServices, 
-    toggleSaveService 
+    toggleSaveService,
+    showToast
   } = useApp();
+
+  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+
+  // Featured Hero Carousel Slides (Matching Reference Image Layout with AI HD Images)
+  const heroSlides = [
+    {
+      id: "hero-1",
+      badge: "Featured",
+      service: SERVICES_COMPANIES[0], // Full & Part-Time PMs with Backup
+      title: "Full & Part-Time PMs with Backup",
+      pillBadge: "PMP Certified",
+      subtitle: "Silicon Valley, CA • Accelerate Projects. Empower People.",
+      image: "/images/fieldday_solutions_team_hero.jpg", // AI HD consulting team photograph
+      meta: [
+        { icon: MapPin, text: "California" },
+        { icon: Briefcase, text: "1-4 Mos" },
+        { icon: ShieldCheck, text: "PMP Backup" },
+        { icon: Award, text: "10+ PMs" }
+      ]
+    },
+    {
+      id: "hero-2",
+      badge: "High Impact",
+      service: SERVICES_COMPANIES[2], // Turnaround of Struggling Projects
+      title: "Turnaround of Struggling Projects",
+      pillBadge: "72-Hr SLA",
+      subtitle: "San Francisco Bay Area • Rapid PMO Diagnostic & Rescue",
+      image: "/images/fieldday-hero-ai.jpg", // AI HD executive tech center
+      meta: [
+        { icon: Rocket, text: "Rapid Rescue" },
+        { icon: Clock, text: "72-Hr SLA" },
+        { icon: ShieldAlert, text: "Cost Recovery" },
+        { icon: CheckCircle2, text: "100% Rate" }
+      ]
+    },
+    {
+      id: "hero-3",
+      badge: "Strategic",
+      service: SERVICES_COMPANIES[1], // Comprehensive Project Kickoffs
+      title: "Comprehensive Project Kickoffs",
+      pillBadge: "Charter Locked",
+      subtitle: "Silicon Valley, CA • Governance, WBS & Stakeholder Matrix",
+      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&auto=format&fit=crop&q=80",
+      meta: [
+        { icon: Calendar, text: "2-3 Wks" },
+        { icon: Layers, text: "WBS Charter" },
+        { icon: Users2, text: "Governance" },
+        { icon: ShieldCheck, text: "Risk Matrix" }
+      ]
+    }
+  ];
+
+  const currentSlide = heroSlides[currentSlideIndex];
+  const isSaved = currentSlide.service && savedServices?.some(s => s.id === currentSlide.service.id);
 
   // Quick action shortcut cards (Authentic FieldDay Consulting Actions)
   const quickActions = [
@@ -89,82 +147,111 @@ export default function HomeScreen() {
   ];
 
   return (
-    <div className="space-y-5 pb-6 animate-in fade-in duration-300">
+    <div className="space-y-4 pb-6 pt-1 animate-in fade-in duration-300">
       
-      {/* 1. TOP MOBILE GREETING HEADER */}
-      <div className="pt-1 space-y-0.5">
-        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/60 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
-          <SunMedium className="w-3 h-3 text-amber-500 animate-pulse" />
-          <span>Good Morning</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <h1 className="font-heading font-black text-2xl text-slate-900 dark:text-white tracking-tight">
-            {userPersona.name}
-          </h1>
-          <CheckCircle2 className="w-4 h-4 text-emerald-500 fill-emerald-100 dark:fill-emerald-950 mt-0.5" />
-        </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-tight">
-          Accelerating projects through intelligent PM governance.
-        </p>
-      </div>
-
-      {/* 2. HERO BANNER CARD (Ultra-Premium Glassmorphism & High-Depth Aesthetics) */}
-      <div className="relative overflow-hidden rounded-[26px] bg-[#0c1429] text-white shadow-[0_16px_36px_rgba(20,48,122,0.22)] border border-white/10 group">
-        
-        {/* Background Image with Deep Gradient Shading */}
-        <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&auto=format&fit=crop&q=80"
-            alt="FieldDay Consulting Team"
-            className="w-full h-full object-cover opacity-25 filter brightness-90 group-hover:scale-105 transition-transform duration-700"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#091024] via-[#091024]/85 to-[#14307a]/50" />
-        </div>
-
-        {/* Radial Ambient Glow & Top Reflection Line */}
-        <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#8B4C8C]/35 blur-3xl pointer-events-none" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none" />
-
-        {/* Content Body */}
-        <div className="relative z-10 p-5 space-y-3">
+      {/* 2. HERO BANNER CARD (AI HD Image, No Heavy Overlay, Clean Mobile Structure) */}
+      <div className="space-y-1.5">
+        <div className="relative overflow-hidden rounded-[22px] bg-slate-900 text-white shadow-[0_12px_28px_rgba(20,48,122,0.18)] border border-slate-200/40 dark:border-white/10 p-3.5 sm:p-4 flex flex-col justify-between min-h-[225px]">
           
-          {/* Glass Badge */}
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] font-bold tracking-wider text-purple-200">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>SINCE 2014 • 10 SENIOR PM CONSULTANTS</span>
+          {/* AI HD Image - Crisp, Bright, No Heavy Dark Muddy Overlay */}
+          <div className="absolute inset-0 z-0">
+            <img
+              src={currentSlide.image}
+              alt={currentSlide.title}
+              className="w-full h-full object-cover transition-all duration-700"
+            />
+            {/* Subtle natural bottom gradient for crystal clear text readability */}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent pointer-events-none" />
           </div>
 
-          {/* Headline */}
-          <div>
-            <h2 className="font-heading font-black text-lg sm:text-xl leading-snug text-white tracking-tight">
-              Accelerate Projects. <br />
-              <span className="bg-gradient-to-r from-purple-200 via-pink-100 to-blue-200 bg-clip-text text-transparent">
-                Empower People.
-              </span>
-            </h2>
-            <p className="text-[11px] text-slate-300/90 leading-relaxed mt-1 max-w-[290px]">
-              On-demand PMP leadership with designated backup coverage, rapid turnarounds, and 24x7 web support.
-            </p>
-          </div>
-
-          {/* Dual Action Buttons */}
-          <div className="flex items-center gap-2 pt-0.5">
-            <button
-              onClick={() => setCurrentScreen('services')}
-              className="flex-1 py-2.5 px-3.5 rounded-xl gradient-brand text-white font-heading font-bold text-xs tracking-wide shadow-[0_4px_16px_rgba(139,76,140,0.45)] hover:shadow-[0_6px_22px_rgba(139,76,140,0.6)] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5"
-            >
-              <span>Explore Services</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+          {/* Top Row: "Featured" Pill on Left, Circular White Heart Button on Right */}
+          <div className="relative z-10 flex items-center justify-between">
+            <span className="px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/20 text-white text-[10px] font-extrabold tracking-tight shadow-sm">
+              {currentSlide.badge}
+            </span>
 
             <button
-              onClick={() => setIsHealthQuizOpen(true)}
-              className="py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 text-white font-heading font-bold text-xs hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-1.5"
+              onClick={() => toggleSaveService(currentSlide.service)}
+              className="w-8 h-8 rounded-full bg-white/95 text-slate-900 flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              title={isSaved ? "Saved" : "Save this service"}
+              aria-label="Save service"
             >
-              <Activity className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Health Quiz</span>
+              <Heart className={`w-3.5 h-3.5 ${isSaved ? 'text-rose-500 fill-rose-500' : 'text-slate-800'}`} />
             </button>
           </div>
+
+          {/* Bottom Content Cluster: Title + Badge, Subtitle, Metadata Strip, Dual Action Buttons */}
+          <div className="relative z-10 space-y-2 pt-6">
+            
+            {/* Title & Pill Badge Row (No cutoff ellipsis) */}
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-heading font-black text-sm sm:text-base text-white leading-tight drop-shadow-sm flex-1 min-w-0">
+                  {currentSlide.title}
+                </h2>
+                <span className="px-2.5 py-0.5 rounded-full bg-purple-500/30 backdrop-blur-md border border-purple-300/40 text-purple-100 text-[10px] font-bold shrink-0">
+                  {currentSlide.pillBadge}
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-200/90 font-medium truncate mt-0.5 drop-shadow-xs">
+                {currentSlide.subtitle}
+              </p>
+            </div>
+
+            {/* Metadata Icon Strip Row (All 4 chips fully visible without cutoff) */}
+            <div className="flex items-center justify-between gap-1 py-0.5 text-[10px] text-slate-200 font-semibold drop-shadow-xs">
+              {currentSlide.meta.map((m, idx) => {
+                const MIcon = m.icon;
+                return (
+                  <div key={idx} className="flex items-center gap-1 shrink-0">
+                    <MIcon className="w-3 h-3 text-purple-300" />
+                    <span>{m.text}</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Action Buttons Row: White Primary Button & Dark Translucent "Call" Button */}
+            <div className="flex items-center gap-2 pt-0.5">
+              <button
+                onClick={() => openBooking(currentSlide.service?.id || 'comp-1')}
+                className="flex-1 py-2.5 px-3.5 rounded-full bg-white text-slate-950 font-heading font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 shadow-md hover:bg-slate-100 active:scale-[0.98] transition-all cursor-pointer"
+              >
+                <span>Request Free Quote</span>
+                <ArrowRight className="w-3 h-3 text-slate-950" />
+              </button>
+
+              <button
+                onClick={() => {
+                  window.open('tel:+14085550199');
+                  showToast("Connecting to FieldDay Advisory: (408) 555-0199");
+                }}
+                className="py-2.5 px-4 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white font-heading font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all shrink-0 cursor-pointer shadow-xs"
+                title="Call Advisory Hotline"
+              >
+                <Phone className="w-3 h-3 text-white" />
+                <span>Call</span>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* Carousel Pagination Dots (Matching reference image bottom: — • •) */}
+        <div className="flex items-center justify-center gap-1.5 pt-0.5">
+          {heroSlides.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrentSlideIndex(idx)}
+              className={`transition-all duration-300 rounded-full cursor-pointer ${
+                currentSlideIndex === idx
+                  ? 'w-5 h-1.5 bg-[#8B4C8C] dark:bg-white shadow-xs'
+                  : 'w-1.5 h-1.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+              }`}
+              aria-label={`Slide ${idx + 1}`}
+            />
+          ))}
         </div>
       </div>
 

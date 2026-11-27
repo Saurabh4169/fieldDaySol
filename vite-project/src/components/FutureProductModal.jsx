@@ -23,37 +23,37 @@ export default function FutureProductModal() {
   };
 
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-md p-3 animate-in fade-in duration-200">
-      <div className="relative w-full max-w-sm bg-white dark:bg-[#14307A] rounded-3xl shadow-2xl border border-purple-100 dark:border-slate-700 flex flex-col overflow-hidden">
-        
-        {/* Header */}
-        <div className="px-6 py-5 bg-gradient-to-r from-[#8B4C8C] to-[#1E5A9C] text-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-purple-200">
-                {notifyProduct.badge}
-              </span>
-              <h3 className="font-heading font-bold text-base leading-tight text-white">
-                Early Access: {notifyProduct.name}
-              </h3>
-            </div>
+    <div className="absolute inset-0 z-50 flex flex-col bg-[#F7F5FA] dark:bg-[#0f172a] animate-in fade-in duration-200 overflow-hidden">
+      
+      {/* Header */}
+      <div className="px-4 py-3 bg-gradient-to-r from-[#8B4C8C] to-[#1E5A9C] text-white flex items-center justify-between shrink-0 shadow-sm">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30">
+            <Sparkles className="w-4 h-4 text-white" />
           </div>
-
-          <button
-            onClick={() => setIsNotifyModalOpen(false)}
-            className="p-1.5 rounded-full hover:bg-white/20 text-white/80 hover:text-white transition-colors"
-            aria-label="Close"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div>
+            <span className="text-[9.5px] font-bold uppercase tracking-wider text-purple-200">
+              {notifyProduct.badge}
+            </span>
+            <h3 className="font-heading font-extrabold text-sm leading-tight text-white">
+              Early Access: {notifyProduct.name}
+            </h3>
+          </div>
         </div>
 
-        {/* Content */}
+        <button
+          onClick={() => setIsNotifyModalOpen(false)}
+          className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Close"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Content */}
+      <div className="flex-1 overflow-y-auto p-4 scrollbar-none">
         {!isSubmitted ? (
-          <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <form onSubmit={handleSubmit} className="p-2 space-y-4">
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Join the private preview program for <strong className="text-purple-600 dark:text-purple-300">{notifyProduct.name}</strong> ({notifyProduct.headline}). Early adopters receive direct roadmap input and preferential pricing.
             </p>
